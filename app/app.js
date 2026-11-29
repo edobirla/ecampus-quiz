@@ -332,11 +332,12 @@ function renderShell(route) {
   const top = route.split("/")[0];
   const on = (k) => (k === top || (k === "altro" && ["preferiti", "errori", "scheda", "impostazioni", "cerca", "appunti", "esiti"].includes(top)) ? "on" : "");
   const chip = `<button class="subject-chip" data-act="subjects"><i class="dot"></i><span>${esc(S.short || S.name)}</span>${I.down}</button>`;
-  $("#tabbar").innerHTML = NAV.map(([k, t, i]) => `<a href="#/${k}" class="${on(k)}">${i}<span>${t}</span></a>`).join("");
+  const href = (k) => (k === "teoria" ? theoryPos()?.h || "#/teoria" : `#/${k}`); // Teoria riapre la lezione lasciata
+  $("#tabbar").innerHTML = NAV.map(([k, t, i]) => `<a href="${href(k)}" class="${on(k)}">${i}<span>${t}</span></a>`).join("");
   $("#sidebar").innerHTML = `
     <div class="brand"><img src="icons/icon.svg" alt="">eCampus Quiz</div>
     ${chip}
-    ${NAV.slice(0, 4).map(([k, t, i]) => `<a class="side-link ${on(k)}" href="#/${k}">${i}${t}</a>`).join("")}
+    ${NAV.slice(0, 4).map(([k, t, i]) => `<a class="side-link ${on(k)}" href="${href(k)}">${i}${t}</a>`).join("")}
     <div class="side-sep"></div>
     <a class="side-link ${top === "cerca" ? "on" : ""}" href="#/cerca">${I.search}Cerca</a>
     <a class="side-link ${top === "appunti" ? "on" : ""}" href="#/appunti">${I.pen}Appunti</a>
@@ -655,6 +656,7 @@ async function theoryLesson(n, anchor) {
   const nq = (S.byLesson[n] || []).filter(inPractice).length;
   setTimeout(() => {
     if (anchor?.startsWith("hl-")) notesCtl?.scrollTo(anchor.slice(3));
+    else if (anchor?.startsWith("q-")) focusTheory($("#lesson"), S.byId[anchor.slice(2)]);
     else if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start" });
   }, 60);
   return `
@@ -940,7 +942,7 @@ views.quiz = () => {
 const trap = (q) => (q.tr ? `<div class="note trap-note"><b>⚠ Domanda a trabocchetto</b> ${q.tr}</div>` : "");
 const critList = (g) => `<ul class="crit">${CRITERIA.map(([t, d], i) => `<li class="${g.crit[i] ? "ok" : "ko"}" title="${esc(d)}">${g.crit[i] ? "✓" : "✕"} ${t}</li>`).join("")}</ul>`;
 function feedback(q, a, order) {
-  const theory = q.th || `#/teoria/${S.id}/${q.l}`;
+  const theory = q.th || `#/teoria/${S.id}/${q.l}/q-${q.id}`;
   const hasTheory = q.th || S.lessons.find((l) => l.n === q.l)?.theory;
   const tlink = hasTheory ? `<a href="${theory}" data-act="theorylink">Vai alla teoria →</a>` : "";
   if (q.type === "closed") {
@@ -991,7 +993,7 @@ function reviewItem(q, { idx, a, p, h, m, rid, i: itemI, showAnswer = true } = {
   if (q.h) body += `<details class="more"><summary>Indizi${h ? ` · ne hai usati ${h}` : ""}</summary><ol class="hints">${q.h.map((x, i) => `<li><b>Indizio ${i + 1}</b> ${optLetters(x)}</li>`).join("")}</ol></details>`;
   const hasTheory = q.th || S.lessons.find((l) => l.n === q.l)?.theory;
   body += `<div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
-    ${hasTheory ? `<a class="btn secondary" style="min-height:40px;font-size:14px" href="${q.th || `#/teoria/${S.id}/${q.l}`}">${I.book}Teoria · Lez. ${pad3(q.l)}</a>` : `<span class="muted small">Teoria non ancora disponibile</span>`}
+    ${hasTheory ? `<a class="btn secondary" style="min-height:40px;font-size:14px" href="${q.th || `#/teoria/${S.id}/${q.l}/q-${q.id}`}">${I.book}Teoria · Lez. ${pad3(q.l)}</a>` : `<span class="muted small">Teoria non ancora disponibile</span>`}
     <span class="muted small" style="flex:1">${esc(q.ref)}</span>
     <button class="icon-btn ${fav ? "on" : ""}" data-act="fav" data-id="${q.id}" aria-label="Preferito">${fav ? I.starFill : I.star}</button></div>`;
   return `<details class="card review-item" data-status="${status}" data-type="${q.type}">
@@ -1034,8 +1036,18 @@ views.risultati = (id) => {
 
 // ---------- router
 let timerInt = null;
+// ultima posizione nella sezione Teoria, per materia: { h: "#/teoria/<id>/<n>" o "#/teoria", y: scroll }
+const theoryPos = () => store.get("ecq:theorypos", {})[S.id];
+let posT;
+function saveTheoryPos() {
+  const m = location.hash.match(/^#\/teoria(\/[^/]+\/[^/]+)?/);
+  if (!m || !S || !$("#sheet").hidden) return;
+  const all = store.get("ecq:theorypos", {}); all[S.id] = { h: m[0], y: Math.round(scrollY) }; store.set("ecq:theorypos", all);
+}
+window.addEventListener("scroll", () => { clearTimeout(posT); posT = setTimeout(saveTheoryPos, 250); }, { passive: true });
 async function route() {
   if (!S) return; // cambio di link durante l'avvio: ci pensa start() a disegnare
+  const tp = theoryPos();
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   let [name, ...args] = parts;
   if (name === "teoria" && args[0] && args[0] !== S.id && subjects.some((s) => s.id === args[0])) await loadSubject(args[0]);
@@ -1054,7 +1066,8 @@ async function route() {
       onDoubleTap: toggleEraser });
     annot.tool = "hl"; notesCtl.setTool("hl");
   }
-  if (name !== "teoria" || !args[2]) window.scrollTo(0, 0);
+  if (name !== "teoria" || !args[2]) window.scrollTo(0, name === "teoria" && tp?.h === location.hash ? tp.y : 0);
+  if (name === "teoria") saveTheoryPos();
   clearInterval(timerInt);
   if (name === "quiz" && sess?.deadline) {
     const tick = () => {
@@ -1191,7 +1204,7 @@ document.addEventListener("click", async (e) => {
     case "theory": {
       const cq = sess && S.byId[sess.ids[sess.i]];
       if (cq && !sess.done[cq.id]) { (sess.thy ||= {})[cq.id] = 1; saveSess(); } // teoria consultata prima di rispondere: risposta "con aiuti"
-      openTheory(+el.dataset.n); break;
+      openTheory(+el.dataset.n, cq); break;
     }
     case "setpts": {
       e.preventDefault();
@@ -1398,7 +1411,33 @@ function gripDrag(g) {
     g.addEventListener("pointerup", () => g.removeEventListener("pointermove", move), { once: true });
   });
 }
-async function openTheory(n) {
+// paragrafo della teoria più vicino alla domanda: parole in comune (peso idf) con testo, risposta giusta e spiegazione.
+// ponytail: euristica a runtime, nessuna mappa domanda→paragrafo nei dati; se sbaglia spesso, precalcolarla nella build.
+const STOPW = new Set("della delle dello degli nella nelle negli sono come quale quali quando questo questa questi queste quello quella essere viene vengono anche perche tutti tutte ogni sempre dove cosa molto altro altri altra hanno dalla dalle sulla sulle alla alle loro tale tali dopo prima solo ovvero oppure mentre ancora risposta corretta errore tipico opzione opzioni domanda sceglie quindi cioe infatti valore mathrm frac text".split(" "));
+const qWords = (s) => (s || "").replace(/<[^>]+>/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .match(/[a-z]{4,}/g)?.filter((w) => !STOPW.has(w)).map((w) => w.slice(0, 6)) || [];
+function focusTheory(root, q) {
+  if (!root || !q) return;
+  const blocks = [...root.querySelectorAll("p, li, tr")].filter((b) => !b.querySelector("p, li, tr") && b.textContent.trim().length > 20);
+  const sets = blocks.map((b) => new Set(qWords(b.textContent)));
+  const df = {};
+  sets.forEach((s) => s.forEach((w) => (df[w] = (df[w] || 0) + 1)));
+  const qw = {};
+  const add = (s, k) => qWords(s).forEach((w) => (qw[w] = Math.max(qw[w] || 0, k)));
+  add(q.e, 1); add(q.a, 1); add(q.t, 2); if (q.o) add(q.o[q.c], 2);
+  let best = 0, el = null;
+  sets.forEach((s, i) => {
+    let sc = 0;
+    for (const w in qw) if (s.has(w)) sc += qw[w] * Math.log(1 + blocks.length / df[w]);
+    sc /= Math.sqrt(s.size + 8); // i paragrafi lunghi non vincono solo perché lunghi
+    if (sc > best) { best = sc; el = blocks[i]; }
+  });
+  if (!el) return;
+  root.querySelectorAll(".q-focus").forEach((x) => x.classList.remove("q-focus"));
+  el.classList.add("q-focus");
+  el.scrollIntoView({ block: "center" });
+}
+async function openTheory(n, q) {
   const withT = S.lessons.filter((l) => l.theory);
   const L = withT.find((l) => l.n === n) || withT[0];
   const html = await fetch(`data/${S.id}/t/${L.n}.html?v=${subjects.find((s) => s.id === S.id)?.v || 0}`).then((r) => r.text()).catch(() => "<p>Teoria non disponibile offline.</p>");
@@ -1419,6 +1458,7 @@ async function openTheory(n) {
   // stessi appunti della sezione Teoria: evidenziazioni e scrittura a mano si vedono da una parte e dall'altra
   notesCtl = sheetCtl = mountNotes(art, { lesson: L.n, get: () => getNotes(), save: (n) => saveNotes(n), onHighlightTap: editHighlight, onDoubleTap: toggleEraser });
   annot.tool = "hl"; sheetCtl.setTool("hl");
+  if (q?.l === L.n) focusTheory(art, q);
 }
 
 // ---------- backup e sincronizzazione: un solo formato (tutte le materie); caricare unisce (sync.js), non sovrascrive
