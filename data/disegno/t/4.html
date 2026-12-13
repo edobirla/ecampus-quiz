@@ -1,0 +1,238 @@
+<h1>Lezione 4 — Il concetto di omografia</h1>
+<p>Nelle lezioni precedenti abbiamo visto le due operazioni fondamentali della geometria proiettiva: <strong>proiettare</strong> (da un centro) e <strong>segnare</strong> (cioè sezionare con un piano o una retta). Questa lezione fa tre passi avanti:</p>
+<ol>
+<li>riprende la proiezione ammettendo che il centro possa essere un <strong>ente improprio</strong> (un punto all&#39;infinito, cioè una direzione), e distingue così la <strong>proiezione conica</strong> dalla <strong>proiezione cilindrica</strong>;</li>
+<li>costruisce lo <strong>spazio proiettivo</strong>, lo spazio euclideo arricchito con gli elementi impropri, e mostra come cambiano gli enunciati di base della geometria;</li>
+<li>introduce le <strong>proprietà invarianti</strong> delle proiezioni e il concetto centrale di tutto il corso: l&#39;<strong>omografia</strong> (o proiettività), cioè la relazione che lega tra loro una figura e tutte le sue proiezioni. Si chiude con la costruzione grafica di un&#39;omografia tra due rette punteggiate (forme di prima specie), applicata a due fotografie di un edificio.</li>
+</ol>
+<p>Tutto quello che verrà dopo (prospettività, omologia, affinità, metodi di rappresentazione) è un caso particolare di omografia: per questo la lezione si chiama &quot;il concetto di omografia&quot;.</p>
+<h2>Operazione di proiezione con enti impropri</h2>
+<h3>Proiezione centrale (conica) e proiezione parallela (cilindrica)</h3>
+<p>Per proiettare una figura serve un <strong>centro di proiezione</strong> <span class="m">S</span> e un piano su cui raccogliere le proiezioni (il <strong>quadro</strong>). La natura del centro distingue due tipi di proiezione.</p>
+<ul>
+<li><strong>Proiezione centrale o conica</strong>: il centro <span class="m">S</span> è un <strong>punto proprio</strong> (un punto &quot;al finito&quot;, che si può disegnare). Tutte le rette proiettanti passano per <span class="m">S</span> e formano un cono (da qui il nome). Nella figura a pag. 1 della dispensa un triangolo <span class="m">ABC</span> su un piano <span class="m">\alpha</span> viene proiettato da <span class="m">S</span> sul piano <span class="m">\alpha'</span> e dà il triangolo <span class="m">A'B'C'</span>: le rette <span class="m">SA</span>, <span class="m">SB</span>, <span class="m">SC</span> sono convergenti in <span class="m">S</span> e il triangolo proiettato risulta <strong>più grande e deformato</strong> rispetto all&#39;originale.</li>
+<li><strong>Proiezione parallela o cilindrica</strong>: il centro è un <strong>punto improprio</strong> <span class="m">S_\infty</span>, cioè una <strong>direzione</strong>. Le rette proiettanti sono tutte <strong>parallele</strong> a quella direzione e formano un cilindro (prisma). Nella figura a pag. 2 lo stesso triangolo <span class="m">ABC</span> proiettato secondo la direzione <span class="m">S_\infty</span> dà <span class="m">A'B'C'</span> con le proiettanti <span class="m">AA'</span>, <span class="m">BB'</span>, <span class="m">CC'</span> parallele tra loro.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tipo di proiezione</th>
+<th>Centro <span class="m">S</span></th>
+<th>Rette proiettanti</th>
+<th>Esempio intuitivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Centrale o <strong>conica</strong></td>
+<td>punto <strong>proprio</strong></td>
+<td>convergenti in <span class="m">S</span></td>
+<td>l&#39;occhio, la macchina fotografica, una lampadina</td>
+</tr>
+<tr>
+<td>Parallela o <strong>cilindrica</strong></td>
+<td>punto <strong>improprio</strong> <span class="m">S_\infty</span> (direzione)</td>
+<td>parallele tra loro</td>
+<td>i raggi del Sole (sorgente &quot;all&#39;infinito&quot;)</td>
+</tr>
+</tbody></table>
+<p>L&#39;idea di fondo è che un punto improprio è &quot;il punto in cui si incontrano tutte le rette parallele a una certa direzione&quot;: dire che le proiettanti passano tutte per <span class="m">S_\infty</span> equivale a dire che sono tutte parallele a quella direzione. Così la proiezione cilindrica non è un&#39;operazione diversa, ma <strong>la stessa proiezione con il centro all&#39;infinito</strong>.</p>
+<h3>Proiettare un punto</h3>
+<p><strong>Proiettare un punto <span class="m">P</span> da un centro <span class="m">S</span></strong> significa costruire la retta <span class="m">(S, P)</span> che li congiunge, detta <strong>retta proiettante</strong>.</p>
+<ul>
+<li>Se <span class="m">S</span> è proprio, la proiettante è la retta che passa per <span class="m">S</span> e per <span class="m">P</span>.</li>
+<li>Se <span class="m">S = S_\infty</span> è improprio (una direzione), la proiettante <span class="m">(S_\infty, P)</span> è <strong>la parallela alla direzione <span class="m">S_\infty</span> passante per <span class="m">P</span></strong>.</li>
+</ul>
+<p>La proiezione <span class="m">P'</span> sul piano <span class="m">\alpha'</span> si ottiene poi <strong>segnando</strong> la proiettante con il piano: <span class="m">P'</span> è il punto in cui la retta proiettante incontra <span class="m">\alpha'</span> (figura a pag. 3: il punto <span class="m">P</span> sul piano <span class="m">\alpha</span>, la proiettante parallela a <span class="m">S_\infty</span> e il punto <span class="m">P'</span> su <span class="m">\alpha'</span>).</p>
+<h3>Proiettare una retta</h3>
+<p><strong>Proiettare una retta <span class="m">r</span> da un centro <span class="m">S</span></strong> significa costruire il <strong>piano <span class="m">(S, r)</span></strong> che contiene la retta e il centro.</p>
+<ul>
+<li>Se <span class="m">S</span> è proprio, è il piano che passa per <span class="m">r</span> e per il punto <span class="m">S</span>.</li>
+<li>Se <span class="m">S = S_\infty</span> è improprio, il piano <span class="m">(S_\infty, r)</span> è il piano che <strong>contiene <span class="m">r</span> ed è parallelo alla direzione <span class="m">S_\infty</span></strong> (figura a pag. 4: il piano proiettante contiene la retta <span class="m">r</span> del piano <span class="m">\alpha</span> ed è attraversato da proiettanti tutte parallele a <span class="m">S_\infty</span>).</li>
+</ul>
+<p>La proiezione <span class="m">r'</span> della retta sul piano <span class="m">\alpha'</span> è l&#39;intersezione del piano proiettante <span class="m">(S, r)</span> con <span class="m">\alpha'</span>. Siccome due piani si tagliano in una retta, <strong>la proiezione di una retta è ancora una retta</strong> (salvo il caso degenere in cui <span class="m">r</span> passi per il centro: allora il piano proiettante non è definito e la retta si proietta in un solo punto).</p>
+<div class="callout esempio">
+
+<p><strong>Come costruire la proiezione cilindrica di un segmento.</strong> Dati il segmento <span class="m">AB</span> sul piano <span class="m">\alpha</span>, il piano <span class="m">\alpha'</span> e la direzione <span class="m">S_\infty</span>:</p>
+<ol>
+<li>da <span class="m">A</span> traccio la parallela a <span class="m">S_\infty</span> (proiettante di <span class="m">A</span>) e la prolungo fino a incontrare <span class="m">\alpha'</span> in <span class="m">A'</span>;</li>
+<li>da <span class="m">B</span> faccio lo stesso e trovo <span class="m">B'</span>;</li>
+<li>congiungo <span class="m">A'</span> con <span class="m">B'</span>: è la proiezione del segmento.</li>
+</ol>
+<p>Le due proiettanti <span class="m">AA'</span> e <span class="m">BB'</span> sono parallele e individuano il piano proiettante della retta <span class="m">AB</span>; la sua traccia su <span class="m">\alpha'</span> è proprio la retta <span class="m">A'B'</span>.</p>
+</div>
+
+<h2>Lo spazio proiettivo</h2>
+<h3>Ampliamento dello spazio euclideo</h3>
+<p>Ammettendo centri di proiezione impropri abbiamo <strong>ampliato lo spazio euclideo</strong>: agli elementi propri (punti, rette e piani &quot;al finito&quot;) abbiamo aggiunto gli <strong>elementi impropri</strong>:</p>
+<ul>
+<li>il <strong>punto improprio</strong> di una retta = la sua <strong>direzione</strong> (comune a tutte le rette parallele a essa);</li>
+<li>la <strong>retta impropria</strong> di un piano = la sua <strong>giacitura</strong> (comune a tutti i piani paralleli a esso): è l&#39;insieme di tutte le direzioni contenute nel piano.</li>
+</ul>
+<p>Lo spazio così ottenuto si chiama <strong>spazio proiettivo</strong>: possiede i <strong>punti all&#39;infinito</strong> (direzioni) e le <strong>rette all&#39;infinito</strong> (giaciture).</p>
+<p>Gli elementi impropri hanno <strong>caratteristiche e proprietà corrispondenti</strong> a quelle degli elementi al finito: negli enunciati della geometria basta sostituire la parola &quot;punto&quot; con &quot;direzione&quot; e la parola &quot;retta&quot; con &quot;giacitura&quot; per ottenere enunciati ancora veri. Il vantaggio è enorme: spariscono le eccezioni dovute al parallelismo (in geometria euclidea &quot;due rette complanari si incontrano in un punto, <strong>tranne se sono parallele</strong>&quot;; in geometria proiettiva si incontrano <strong>sempre</strong>, eventualmente in un punto improprio).</p>
+<h3>Enunciati della geometria euclidea e della geometria proiettiva</h3>
+<p>La dispensa (pag. 6) mette a confronto gli enunciati di appartenenza:</p>
+<table>
+<thead>
+<tr>
+<th>Geometria euclidea</th>
+<th>Geometria proiettiva (con elementi impropri)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Due punti distinti individuano una retta, alla quale appartengono.</td>
+<td>Un punto e una direzione individuano una retta, alla quale appartengono (la retta per il punto con quella direzione).</td>
+</tr>
+<tr>
+<td>Due piani distinti individuano una retta, alla quale appartengono.</td>
+<td>Un piano e una giacitura distinti individuano una direzione, alla quale appartengono (due piani paralleli &quot;si tagliano&quot; nella loro retta impropria comune).</td>
+</tr>
+<tr>
+<td>Tre punti non allineati individuano un piano, al quale appartengono.</td>
+<td>Due punti e una direzione, che non appartengono alla medesima retta, individuano un piano; due direzioni e un punto, distinti, individuano un piano.</td>
+</tr>
+<tr>
+<td>Un piano e una retta, distinti, individuano un punto, al quale appartengono.</td>
+<td>Un piano e una giacitura, distinti, individuano una direzione, alla quale appartengono: è la direzione comune alla giacitura assegnata e alla giacitura del piano.</td>
+</tr>
+<tr>
+<td>Un punto e una retta, distinti, individuano un piano, al quale appartengono.</td>
+<td>Un punto e una giacitura individuano un piano, al quale appartengono (il piano per il punto parallelo alla giacitura); una direzione e una retta, distinti, individuano un piano (il piano che contiene la retta ed è parallelo alla direzione).</td>
+</tr>
+</tbody></table>
+<div class="callout esempio">
+
+<p><strong>Lettura di due enunciati.</strong></p>
+<ul>
+<li>&quot;Un punto e una direzione individuano una retta&quot;: dato il punto <span class="m">P</span> e la direzione <span class="m">d</span>, la retta è l&#39;unica parallela a <span class="m">d</span> passante per <span class="m">P</span>. È esattamente la retta proiettante di <span class="m">P</span> da un centro improprio.</li>
+<li>&quot;Una direzione e una retta individuano un piano&quot;: data la retta <span class="m">r</span> e la direzione <span class="m">S_\infty</span>, il piano è quello che contiene <span class="m">r</span> ed è parallelo a <span class="m">S_\infty</span>. È esattamente il piano proiettante di <span class="m">r</span> da un centro improprio.</li>
+</ul>
+<p>Si vede così che le operazioni di proiezione cilindrica sono le stesse della proiezione conica, scritte con elementi impropri.</p>
+</div>
+
+<h2>Proprietà invarianti</h2>
+<p>Quando si effettua un&#39;operazione di <strong>proiezione e sezione</strong> su una figura <span class="m">F</span> si ottiene una figura <span class="m">F'</span> in generale diversa (deformata). Alcune proprietà però <strong>si trasmettono invariate</strong> da <span class="m">F</span> a <span class="m">F'</span>: si chiamano <strong>invarianti proiettive</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Proprietà</th>
+<th>Proiezione conica</th>
+<th>Proiezione cilindrica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Appartenenza (un punto sta su una retta, una retta su un piano)</td>
+<td>invariante</td>
+<td>invariante</td>
+</tr>
+<tr>
+<td>Incidenza (due rette che si incontrano restano incidenti)</td>
+<td>invariante</td>
+<td>invariante</td>
+</tr>
+<tr>
+<td>Allineamento (punti allineati restano allineati)</td>
+<td>invariante</td>
+<td>invariante</td>
+</tr>
+<tr>
+<td>Tangenza (una retta tangente a una curva resta tangente)</td>
+<td>invariante</td>
+<td>invariante</td>
+</tr>
+<tr>
+<td><strong>Parallelismo</strong></td>
+<td><strong>non</strong> invariante</td>
+<td><strong>invariante</strong></td>
+</tr>
+<tr>
+<td>Angoli, distanze, perpendicolarità</td>
+<td>non invarianti (in generale)</td>
+<td>non invarianti (in generale)</td>
+</tr>
+</tbody></table>
+<p>Perché il parallelismo si conserva solo nella proiezione cilindrica? Due rette parallele hanno in comune il punto improprio. Nella proiezione <strong>cilindrica</strong> il centro è a sua volta all&#39;infinito e i piani proiettanti di due rette parallele sono paralleli: le loro tracce sul quadro sono ancora parallele. Nella proiezione <strong>conica</strong> i due piani proiettanti passano entrambi per <span class="m">S</span> e si tagliano in una retta propria (la parallela alle due rette condotta da <span class="m">S</span>): le due proiezioni concorrono nel punto in cui questa retta incontra il quadro, cioè <strong>rette parallele diventano convergenti</strong> (è il &quot;punto di fuga&quot; della prospettiva).</p>
+<p>Le proprietà che <strong>in generale non sono invarianti</strong> sono quindi: <strong>angoli</strong>, <strong>distanze</strong>, <strong>perpendicolarità</strong> e <strong>parallelismo</strong> (quest&#39;ultimo non si conserva nella proiezione conica). Un&#39;altra proprietà invariante, che si vedrà più avanti, è il <strong>birapporto</strong> di quattro punti allineati.</p>
+<div class="callout attenzione">
+
+<p>Il <strong>parallelismo</strong> compare in entrambe le liste della dispensa: è <strong>invariante nella proiezione cilindrica</strong> ma <strong>non è un invariante proiettivo in generale</strong> (non lo è nella conica). Le prime quattro (appartenenza, incidenza, allineamento, tangenza) valgono per <strong>tutte</strong> le proiezioni. Distanze, angoli e perpendicolarità non sono invarianti nemmeno nella cilindrica (a meno di casi particolari, come una figura parallela al quadro).</p>
+</div>
+
+<h2>Il concetto di omografia</h2>
+<h3>Dalla proiezione all&#39;omografia</h3>
+<p>Prendiamo una forma geometrica qualunque, ad esempio un <strong>edificio</strong>, e sottoponiamola a una o più operazioni di proiezione e sezione: è come <strong>fotografare l&#39;edificio da vari punti di vista</strong>. Otteniamo varie figure, ognuna deformata in modo diverso. Nonostante le deformazioni, tra la forma originale e le sue proiezioni, e tra le proiezioni stesse, <strong>permane una relazione</strong>: se la conosciamo, possiamo passare da una figura all&#39;altra con un <strong>numero finito di operazioni di proiezione e sezione</strong>.</p>
+<p>Questa relazione geometrica si chiama <strong>omografia</strong> o <strong>proiettività</strong>.</p>
+<p><strong>Definizione.</strong> In geometria proiettiva un&#39;<strong>omografia</strong> (detta anche <strong>collineazione</strong> o <strong>proiettività</strong>) è una <strong>corrispondenza biunivoca fra due piani</strong> che, operando sul piano proiettivo, <strong>trasforma punti in punti e rette in rette</strong>.</p>
+<p>Due piani si dicono <strong>omografici</strong> quando agli elementi geometrici dell&#39;uno corrispondono quelli dell&#39;altro: a ogni punto e a ogni retta dell&#39;uno corrispondono un punto e una retta dell&#39;altro.</p>
+<p>Osservazioni:</p>
+<ul>
+<li><strong>biunivoca</strong> vuol dire che a ogni elemento del primo piano corrisponde <strong>uno e un solo</strong> elemento del secondo e viceversa: si può sempre tornare indietro;</li>
+<li>&quot;trasforma rette in rette&quot; (da cui il nome <em>collineazione</em>) è la conseguenza dell&#39;invarianza dell&#39;allineamento;</li>
+<li>il numero di operazioni di proiezione e sezione può essere <strong>qualsiasi</strong> (ma finito). Quando ne basta <strong>una sola</strong> l&#39;omografia prende il nome di <strong>prospettività</strong> (lezione 5).</li>
+</ul>
+<h3>Forme di prima specie</h3>
+<p>Le <strong>forme di prima specie</strong> sono gli insiemi a una dimensione di elementi: la <strong>retta punteggiata</strong> (i punti di una retta), il <strong>fascio di rette</strong> (le rette di un piano per un punto), il fascio di piani. Le <strong>forme di seconda specie</strong> sono le figure piane (il piano punteggiato, il piano rigato). In questa lezione costruiamo un&#39;omografia tra due <strong>rette punteggiate</strong>.</p>
+<h2>Costruzione dell&#39;omografia tra forme di prima specie</h2>
+<h3>Il problema: due fotografie della stessa facciata</h3>
+<p>Se scattiamo <strong>due fotografie di una facciata</strong>, le due immagini sono legate tra loro da un&#39;omografia: una volta ricostruita, ci consente di <strong>passare da un&#39;immagine all&#39;altra</strong>, cioè di trovare sulla seconda foto il punto che corrisponde a un punto scelto sulla prima. Ci limitiamo qui a uno <strong>spigolo</strong> dell&#39;edificio: sulla prima foto è la retta <span class="m">r'</span>, sulla seconda la retta <span class="m">r''</span>. Cerchiamo una relazione tra due rette punteggiate, cioè tra <strong>forme di prima specie</strong>.</p>
+<h3>Tre coppie di punti bastano</h3>
+<p>Si potrebbe dimostrare (lo si capirà meglio con il <strong>birapporto</strong>) che:</p>
+<blockquote>
+<p>date <strong>3 coppie di punti corrispondenti</strong> <span class="m">A'A''</span>, <span class="m">B'B''</span>, <span class="m">C'C''</span> tra la punteggiata <span class="m">r'</span> e la punteggiata <span class="m">r''</span>, per ogni <strong>quarto punto</strong> <span class="m">X'</span> scelto ad arbitrio su <span class="m">r'</span> risulta individuato <strong>univocamente</strong> il corrispondente <span class="m">X''</span> su <span class="m">r''</span>.</p>
+</blockquote>
+<p>Quindi <strong>un&#39;omografia tra due rette è determinata da tre coppie di punti corrispondenti</strong>.</p>
+<h3>La costruzione passo per passo</h3>
+<p>Elementi dati: le rette <span class="m">r'</span> (prima immagine) e <span class="m">r''</span> (seconda immagine), tre punti <span class="m">A', B', C'</span> su <span class="m">r'</span> e i loro corrispondenti <span class="m">A'', B'', C''</span> su <span class="m">r''</span> (sono gli stessi punti dell&#39;edificio, ad esempio gli spigoli di tre finestre, riconosciuti nelle due foto). Si dispongono le due foto affiancate sul foglio.</p>
+<ol>
+<li>Individuo sulle due immagini le rette <span class="m">r'</span> ed <span class="m">r''</span> che rappresentano lo spigolo che voglio legare con l&#39;omografia.</li>
+<li>Segno <strong>3 punti allineati</strong> <span class="m">A', B', C'</span> su <span class="m">r'</span> e i <strong>3 punti corrispondenti</strong> <span class="m">A'', B'', C''</span> su <span class="m">r''</span>.</li>
+<li><strong>Congiungo <span class="m">A'</span> con <span class="m">A''</span></strong> e su questa retta scelgo <strong>due centri di proiezione arbitrari</strong> <span class="m">S'</span> ed <span class="m">S''</span>.</li>
+<li>Traccio la retta <span class="m">S'B'</span> e la retta <span class="m">S''B''</span>: si incontrano nel punto <span class="m">B_0</span>.</li>
+<li>Analogamente traccio le rette <span class="m">S'C'</span> ed <span class="m">S''C''</span>, che si incontrano nel punto <span class="m">C_0</span>.</li>
+<li>Congiungo <span class="m">B_0</span> con <span class="m">C_0</span>: ottengo la retta <span class="m">w</span>, detta <strong>asse di collineazione</strong>.</li>
+</ol>
+<p><strong>L&#39;omografia è ottenuta.</strong> Per trovare il corrispondente di un qualsiasi punto <span class="m">X'</span> di <span class="m">r'</span>:</p>
+<ul>
+<li>traccio il raggio <span class="m">S'X'</span> fino a incontrare l&#39;asse <span class="m">w</span> nel punto <span class="m">X_0</span>;</li>
+<li>congiungo <span class="m">X_0</span> con <span class="m">S''</span>: questa retta incontra <span class="m">r''</span> proprio nel punto <span class="m">X''</span>, che è il corrispondente di <span class="m">X'</span> (cioè lo stesso punto dell&#39;edificio).</li>
+</ul>
+<p>Si può fare anche il percorso inverso: da <span class="m">X''</span> si traccia <span class="m">S''X''</span> fino a <span class="m">w</span>, poi si congiunge con <span class="m">S'</span> e si trova <span class="m">X'</span> su <span class="m">r'</span>.</p>
+<p>Perché funziona? Il passaggio da <span class="m">r'</span> a <span class="m">w</span> è una <strong>proiezione da <span class="m">S'</span> seguita da una sezione con <span class="m">w</span></strong>; il passaggio da <span class="m">w</span> a <span class="m">r''</span> è una <strong>proiezione da <span class="m">S''</span> seguita da una sezione con <span class="m">r''</span></strong>. L&#39;omografia è quindi il prodotto di <strong>due</strong> operazioni di proiezione e sezione (due prospettività). Anche il punto <span class="m">A</span> si comporta bene: la retta <span class="m">A'A''</span> contiene entrambi i centri, quindi i raggi <span class="m">S'A'</span> e <span class="m">S''A''</span> coincidono con essa e la incontrano nello stesso punto, che sta su <span class="m">w</span> (nella figura a pag. 12 l&#39;asse <span class="m">w</span> passa per il punto <span class="m">A_0</span> allineato con <span class="m">A'</span> e <span class="m">A''</span>).</p>
+<div class="callout esempio">
+
+<p><strong>Trovare un punto fuori campo</strong> (pag. 13 della dispensa). Con la stessa costruzione si possono trovare sulla seconda immagine elementi che <strong>non si vedono</strong> perché cadono fuori dall&#39;inquadratura. Scelto sulla prima foto un punto <span class="m">X'</span> dello spigolo, traccio <span class="m">S'X'</span>, trovo <span class="m">X_0</span> sull&#39;asse <span class="m">w</span>, congiungo <span class="m">X_0</span> con <span class="m">S''</span> e prolungo fino a <span class="m">r''</span>: il punto <span class="m">X''</span> trovato cade <strong>fuori dalla seconda fotografia</strong>, ma la costruzione ne fornisce comunque la posizione esatta. È il principio con cui si ricostruiscono geometricamente elementi nascosti o non inquadrati a partire da più immagini (fotogrammetria).</p>
+</div>
+
+<div class="callout attenzione">
+
+<ul>
+<li>I due centri <span class="m">S'</span> ed <span class="m">S''</span> si scelgono <strong>arbitrariamente</strong>, ma <strong>sulla retta <span class="m">A'A''</span></strong>: è questa scelta che fa corrispondere automaticamente <span class="m">A'</span> ad <span class="m">A''</span>. Scegliendo centri diversi cambia l&#39;asse <span class="m">w</span>, ma non cambia l&#39;omografia (i corrispondenti che si trovano sono gli stessi).</li>
+<li>Servono <strong>tre</strong> coppie di punti, non due: con due sole coppie la corrispondenza tra due rette non è determinata.</li>
+<li>L&#39;asse <span class="m">w</span> si chiama <strong>asse di collineazione</strong> (non asse di omologia: l&#39;omologia sarà il caso delle forme sovrapposte di seconda specie).</li>
+</ul>
+</div>
+
+<div class="callout esame">
+
+<p>Le domande su questa lezione chiedono di riconoscere:</p>
+<ul>
+<li>la differenza tra proiezione <strong>conica</strong> (centro proprio) e <strong>cilindrica</strong> (centro improprio, proiettanti parallele);</li>
+<li>che cosa significa proiettare un punto (costruire la retta proiettante) e una retta (costruire il piano proiettante), anche da un centro improprio;</li>
+<li>gli elementi impropri: punto improprio = <strong>direzione</strong>, retta impropria = <strong>giacitura</strong>; lo spazio euclideo ampliato con essi è lo <strong>spazio proiettivo</strong>;</li>
+<li>l&#39;elenco degli <strong>invarianti</strong> (appartenenza, incidenza, allineamento, tangenza; più il parallelismo solo nella cilindrica) e dei <strong>non invarianti</strong> (angoli, distanze, perpendicolarità, parallelismo nella conica);</li>
+<li>la definizione di <strong>omografia</strong> = proiettività = collineazione, corrispondenza biunivoca che trasforma punti in punti e rette in rette, ottenibile con un numero finito di proiezioni e sezioni;</li>
+<li>che un&#39;omografia tra due punteggiate è individuata da <strong>tre coppie</strong> di punti corrispondenti e la sequenza della costruzione con i due centri sulla retta <span class="m">A'A''</span> e l&#39;<strong>asse di collineazione</strong>.</li>
+</ul>
+</div>
+
+<div class="callout sintesi">
+
+<ul>
+<li>Proiezione <strong>conica</strong>: centro proprio, proiettanti convergenti. Proiezione <strong>cilindrica</strong>: centro improprio (direzione), proiettanti parallele.</li>
+<li>Proiettare un punto = costruire la retta proiettante <span class="m">(S,P)</span>; proiettare una retta = costruire il piano proiettante <span class="m">(S,r)</span>.</li>
+<li>Spazio proiettivo = spazio euclideo + punti impropri (direzioni) + rette improprie (giaciture). &quot;Punto&quot; ↔ &quot;direzione&quot;, &quot;retta&quot; ↔ &quot;giacitura&quot;.</li>
+<li>Invarianti di tutte le proiezioni: appartenenza, incidenza, allineamento, tangenza (e il birapporto). La cilindrica conserva anche il parallelismo. Non invarianti: angoli, distanze, perpendicolarità.</li>
+<li><strong>Omografia</strong> (proiettività, collineazione): corrispondenza biunivoca tra piani che porta punti in punti e rette in rette; lega una figura alle sue proiezioni con un numero finito di proiezioni e sezioni.</li>
+<li>Omografia tra due punteggiate: bastano 3 coppie di punti corrispondenti; costruzione con due centri arbitrari su <span class="m">A'A''</span> e l&#39;<strong>asse di collineazione</strong> <span class="m">w = B_0C_0</span>.</li>
+</ul>
+</div>
