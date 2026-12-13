@@ -1,0 +1,156 @@
+<h1>Lezione 26 — Proiezioni quotate: rappresentazione del punto e della retta</h1>
+<p>Con questa lezione inizia un nuovo metodo di rappresentazione, le <strong>proiezioni quotate</strong>. Nasce dalle doppie
+proiezioni ortogonali di Monge (lezioni precedenti), ma ne conserva una sola: la proiezione sul piano orizzontale.
+La seconda proiezione, che in Monge serve a dare l&#39;altezza dei punti, viene sostituita da un <strong>numero</strong>, la quota.
+Per questo il metodo si dice <strong>grafico–numerico</strong>: in parte si disegna, in parte si scrivono numeri. Tutte le lezioni
+dalla 26 alla 32 usano questo metodo: punto e retta (qui), piano (27), problemi di appartenenza, intersezione e misura
+(28–29), terreno (30), tetti a falde piane (31–32).</p>
+<h2>A cosa serve il metodo</h2>
+<p>Il metodo delle proiezioni quotate è particolarmente utilizzato per:</p>
+<ol>
+<li>la <strong>rappresentazione del terreno</strong> (carte topografiche, curve di livello);</li>
+<li>la <strong>progettazione stradale</strong> (tracciati, pendenze, livellette);</li>
+<li>la <strong>rappresentazione dei movimenti di terra</strong> (scavi, rilevati, sterri e riporti).</li>
+</ol>
+<p>Il motivo è geometrico: è conveniente per rappresentare le superfici in cui <strong>due dimensioni prevalgono nettamente
+sulla terza</strong>. Un terreno o una strada si estendono per centinaia di metri in pianta, ma hanno dislivelli piccoli in
+proporzione: una seconda proiezione di Monge (il prospetto) sarebbe una striscia schiacciata e quasi illeggibile.
+Basta quindi la pianta, con accanto a ogni punto la sua altezza.</p>
+<div class="callout attenzione">
+
+<p>Il metodo <strong>non</strong> è tipico della progettazione meccanica (pezzi meccanici, dove le tre dimensioni sono comparabili e
+si usano proiezioni ortogonali e assonometrie). Una domanda del paniere chiede proprio quale applicazione è falsa:
+terreno, strade e movimenti di terra sono corrette, la meccanica no.</p>
+</div>
+
+<p>In pratica si disegna quella che in Monge sarebbe la <strong>prima proiezione</strong> (la pianta) e a ogni punto si aggiunge una
+misura, la <strong>quota</strong> rispetto al piano di riferimento, che <strong>fa le veci della seconda proiezione</strong>.</p>
+<h2>Elementi di riferimento</h2>
+<p>Gli elementi che definiscono il sistema sono tre:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Piano <span class="m">\pi</span></td>
+<td>detto <strong>quadro</strong> o <strong>piano fondamentale</strong>, <strong>orizzontale</strong></td>
+</tr>
+<tr>
+<td>Direzione di proiezione <span class="m">V</span></td>
+<td><strong>verticale</strong>, cioè <strong>perpendicolare al quadro</strong> (proiezione ortogonale)</td>
+</tr>
+<tr>
+<td>Unità di misura <span class="m">u</span></td>
+<td>serve a tradurre la quota (un numero) in una lunghezza</td>
+</tr>
+</tbody></table>
+<p>Il quadro divide lo spazio in due semispazi: quello <strong>superiore</strong> (quote <strong>positive</strong>) e quello <strong>inferiore</strong> (quote
+<strong>negative</strong>).</p>
+<div class="callout attenzione">
+
+<p>La direzione di proiezione è <strong>ortogonale</strong> al quadro, mai parallela: se fosse parallela al quadro le proiezioni dei
+punti non cadrebbero sul quadro. L&#39;unità di misura <strong>fa parte</strong> degli elementi di riferimento (senza di essa la quota
+non si può riportare in disegno).</p>
+</div>
+
+<h2>Rappresentazione del punto</h2>
+<p>Un punto <span class="m">P</span> è rappresentato dalla sua <strong>proiezione orizzontale</strong> <span class="m">P'</span> sul quadro e dalla sua <strong>quota</strong> <span class="m">h</span>, espressa
+in multipli dell&#39;unità <span class="m">u</span>. Si scrive <span class="m">P'(3)</span> oppure, come nelle esercitazioni, <span class="m">P(+3)</span>.</p>
+<ul>
+<li>quota positiva → <span class="m">P</span> sta sopra il quadro; quota negativa → sotto;</li>
+<li>i punti del quadro hanno quota <strong>zero</strong>.</li>
+</ul>
+<p>Per ricostruire <span class="m">P</span> nello spazio: si traccia la perpendicolare al quadro per <span class="m">P'</span> e su di essa si prende un punto a
+distanza <span class="m">h\cdot u</span> dal quadro (per <span class="m">h=3</span>, tre volte l&#39;unità), dalla parte giusta secondo il segno.</p>
+<h2>Rappresentazione della retta</h2>
+<p>Una retta <span class="m">r</span> è rappresentata dalla sua <strong>proiezione ortogonale</strong> <span class="m">r'</span> sul quadro e da <strong>due suoi punti distinti</strong>
+quotati, per esempio <span class="m">A'(3)</span> e <span class="m">B'(4)</span>: con due punti noti nello spazio la retta è univocamente determinata.</p>
+<h3>Graduazione (scala di pendenza)</h3>
+<p>Due punti qualsiasi possono avere quote non intere e scomode. Si preferisce allora segnare su <span class="m">r'</span> i punti di <strong>quota
+intera</strong> <span class="m">0, 1, 2, 3, \dots</span>: poiché la retta sale in modo uniforme, le loro proiezioni risultano <strong>equidistanti</strong>. Questa
+sequenza di punti si chiama <strong>scala di pendenza</strong> o <strong>graduazione</strong> della retta.</p>
+<h3>Intervallo e pendenza</h3>
+<ul>
+<li><strong>Intervallo</strong> <span class="m">i</span>: distanza (in pianta) fra le proiezioni di due punti consecutivi della graduazione, cioè di due
+punti con quote che differiscono di un&#39;unità.</li>
+<li><strong>Pendenza</strong> <span class="m">p</span>: tangente dell&#39;angolo <span class="m">\varphi</span> che la retta forma con il piano di proiezione, cioè rapporto fra il
+dislivello di due punti e la distanza delle loro proiezioni:</li>
+</ul>
+<p><span class="m d">p = \tan\varphi = \frac{u}{i}</span></p>
+<p>dove <span class="m">u</span> è l&#39;unità (dislivello fra due punti consecutivi della graduazione) e <span class="m">i</span> l&#39;intervallo, entrambi lunghezze
+nella stessa unità. <span class="m">p</span> è un numero puro (spesso dato in percentuale).</p>
+<p>Conseguenze: <strong>intervallo piccolo = retta ripida</strong>, intervallo grande = retta poco inclinata.</p>
+<div class="callout esempio">
+
+<p>Unità <span class="m">u = 1</span> m, intervallo misurato <span class="m">i = 2</span> m. Pendenza <span class="m">p = 1/2 = 0{,}5 = 50\%</span>, angolo
+<span class="m">\varphi = \arctan 0{,}5 \approx 26{,}6^\circ</span>. Se invece la retta deve avere pendenza <span class="m">10\%</span>, l&#39;intervallo è
+<span class="m">i = u/p = 1/0{,}1 = 10</span> m.</p>
+</div>
+
+<h2>Quota di un punto della retta nota la proiezione (ribaltamento)</h2>
+<p>Problema: data la retta <span class="m">r</span> graduata e la proiezione <span class="m">P'</span> di un suo punto, trovare la quota di <span class="m">P</span>.</p>
+<p>Costruzione (figura a pag. 7 della dispensa):</p>
+<ol>
+<li>Si considera il <strong>piano proiettante</strong> di <span class="m">r</span> (verticale, contiene <span class="m">r</span>): la sua traccia sul quadro coincide con <span class="m">r'</span>.</li>
+<li>Lo si <strong>ribalta</strong> sul quadro ruotandolo attorno a <span class="m">r'</span>: la retta <span class="m">r</span> va in <span class="m">r^*</span>.</li>
+<li>Il punto di quota <span class="m">0</span> (la <strong>traccia</strong> della retta, dove <span class="m">r</span> buca il quadro) sta sulla cerniera e <strong>resta fisso</strong>.</li>
+<li>Un secondo punto di <span class="m">r^*</span>: nel punto di graduazione <span class="m">2</span> si alza la perpendicolare a <span class="m">r'</span> e si riporta un segmento
+lungo <span class="m">2u</span>; si ottiene <span class="m">2^*</span>.</li>
+<li><span class="m">r^*</span> è la congiungente <span class="m">0</span>–<span class="m">2^*</span>.</li>
+<li>Da <span class="m">P'</span> si alza la perpendicolare a <span class="m">r'</span> fino a incontrare <span class="m">r^*</span> in <span class="m">P^*</span>; la lunghezza <span class="m">P'P^*</span>, misurata
+con l&#39;unità <span class="m">u</span>, è la quota cercata (nell&#39;esempio della dispensa <span class="m">1{,}5</span>).</li>
+</ol>
+<h2>Proiezione di un punto della retta nota la quota</h2>
+<p>Problema inverso: data la quota (es. <span class="m">1{,}5</span>), trovare <span class="m">P'</span> su <span class="m">r'</span>.</p>
+<ol>
+<li>Si ribalta il piano proiettante come sopra e si costruisce <span class="m">r^*</span>.</li>
+<li>Sull&#39;asse delle ordinate (perpendicolare a <span class="m">r'</span>) si riporta il valore <span class="m">1{,}5\,u</span> e da lì si traccia una parallela
+a <span class="m">r'</span> fino a incontrare <span class="m">r^*</span> in <span class="m">P^*</span>.</li>
+<li>Da <span class="m">P^*</span> si cala la perpendicolare a <span class="m">r'</span>: il piede è <span class="m">P'</span>, punto di quota <span class="m">1{,}5</span>.</li>
+</ol>
+<div class="callout esempio">
+
+<p>In alternativa numerica: se i punti <span class="m">1</span> e <span class="m">2</span> della graduazione distano <span class="m">i</span>, il punto di quota <span class="m">1{,}5</span> sta a metà fra
+essi (interpolazione lineare), perché la retta sale uniformemente. Il ribaltamento è la versione grafica di questa
+proporzione.</p>
+</div>
+
+<h2>Rette particolari</h2>
+<ul>
+<li><strong>Retta parallela al quadro</strong> (orizzontale): pendenza zero, quindi non si può graduare (tutti i punti hanno la stessa
+quota). Si rappresenta con la proiezione <span class="m">r'</span> e <strong>un solo numero</strong>, la sua quota.</li>
+<li><strong>Retta perpendicolare al quadro</strong> (verticale): la proiezione si riduce a un <strong>punto</strong>, coincidente con il punto in
+cui la retta buca il quadro.</li>
+</ul>
+<h2>Appartenenza di un punto a una retta</h2>
+<p>Perché <span class="m">P</span> appartenga a <span class="m">r</span> servono <strong>due</strong> condizioni:</p>
+<ol>
+<li>la proiezione <span class="m">P'</span> deve stare su <span class="m">r'</span>;</li>
+<li>la <strong>quota</strong> di <span class="m">P</span> deve coincidere con la quota che la retta ha in quel punto (letta sulla graduazione).</li>
+</ol>
+<p>La prima da sola non basta: tutti i punti della verticale per un punto di <span class="m">r'</span> hanno la proiezione su <span class="m">r'</span>, ma uno solo
+sta su <span class="m">r</span>. Nella figura a pag. 10 un punto con proiezione su <span class="m">r'</span> ha quota diversa da quella della retta e quindi non
+le appartiene.</p>
+<div class="callout esame">
+
+<p>Il paniere chiede gli usi del metodo (terreno, strade, movimenti di terra, non la meccanica) e gli elementi di
+riferimento (quadro orizzontale, proiezione <strong>ortogonale</strong> al quadro, unità di misura). Attenzione alle affermazioni
+&quot;falsa&quot;: &quot;direzione di proiezione parallela al quadro&quot; e &quot;progettazione meccanica&quot; sono le false.</p>
+</div>
+
+<div class="callout sintesi">
+
+<ul>
+<li>Metodo grafico–numerico, sviluppo di Monge: pianta + quote.</li>
+<li>Riferimenti: quadro <span class="m">\pi</span> orizzontale, proiezione verticale (ortogonale al quadro), unità <span class="m">u</span>.</li>
+<li>Punto: <span class="m">P'</span> + quota <span class="m">h</span> (positiva sopra, negativa sotto, zero sul quadro).</li>
+<li>Retta: <span class="m">r'</span> + due punti quotati, meglio la graduazione a quote intere (punti equidistanti).</li>
+<li><span class="m">p = \tan\varphi = u/i</span>; intervallo piccolo = retta ripida.</li>
+<li>Quote intermedie: ribaltamento del piano proiettante attorno a <span class="m">r'</span> (la traccia di quota 0 resta fissa).</li>
+<li>Retta orizzontale: proiezione + una quota; retta verticale: un punto.</li>
+<li>Appartenenza punto–retta: proiezione su <span class="m">r'</span> <strong>e</strong> quota giusta.</li>
+</ul>
+</div>

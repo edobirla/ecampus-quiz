@@ -259,7 +259,7 @@ function buildSubject(S) {
   for (const [n, t] of Object.entries(theory)) {
     const m = t.md.match(/^SLIDES:(.*)$/m);
     t.md = t.md.replace(/^SLIDES:.*\n?/gm, "");
-    const names = m ? m[1].split(",").map((x) => x.trim()).filter(Boolean) : [String(n).padStart(2, "0")];
+    const names = m ? m[1].split(",").map((x) => x.trim()).filter(Boolean) : [...new Set([String(n).padStart(2, "0"), String(n)])]; // "01.pdf" o "1.pdf"
     slides[n] = names.flatMap((x) => {
       const f = pdfs.find((p) => slideKey(p) === slideKey(x));
       if (!f) { if (m && pdfs.length) console.warn(`${S.id} L${n}: PDF "${x}" non trovato in ${S.slidesDir}`); return []; }
